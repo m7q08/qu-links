@@ -1,0 +1,111 @@
+* { box-sizing: border-box; }
+
+html { background: #0b0820; }
+
+body {
+  margin: 0 auto;
+  max-width: 760px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(12px, env(safe-area-inset-bottom));
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+}
+
+/* Background stars: two patterns of different sizes, so the repeat is hard to notice */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    radial-gradient(circle at 23px 41px, #fff 0 1px, transparent 1.6px),
+    radial-gradient(circle at 118px 17px, #ffffffaa 0 0.7px, transparent 1.3px),
+    radial-gradient(circle at 187px 96px, #b9b0ff 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 66px 149px, #ffffff99 0 0.7px, transparent 1.3px),
+    radial-gradient(circle at 151px 203px, #fff 0 0.8px, transparent 1.4px),
+    radial-gradient(circle at 37px 122px, #ffffffaa 0 0.7px, transparent 1.3px),
+    radial-gradient(circle at 96px 58px, #fff 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 171px 139px, #ffffff88 0 0.6px, transparent 1.2px),
+    radial-gradient(circle at 12px 9px, #b9b0ff 0 0.8px, transparent 1.4px);
+  background-size: 211px 239px, 211px 239px, 211px 239px, 211px 239px, 211px 239px, 193px 167px, 193px 167px, 193px 167px, 193px 167px;
+}
+
+h1 {
+  margin: 8px 4px 16px;
+  font-size: clamp(22px, 6vw, 34px);
+}
+
+#tiles {
+  flex: 1;
+  max-height: 660px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1.3fr;
+  grid-auto-rows: minmax(84px, 1fr);
+  gap: 12px;
+}
+
+/* app.js lines up each tile's piece so the tiles share one gradient */
+.tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px;
+  border-radius: 24px;
+  color: #140b33;
+  font-size: clamp(13px, 3.7vw, 20px);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  background-color: #7b9cf8;
+  background-image: linear-gradient(165deg,
+    #59b588 0, #4fc3b5 13%, #74daf0 26%, #d4f6ff 34%,
+    #93c8fb 41%, #7b9cf8 53%, #7980ee 63%, #a580f0 78%);
+  background-repeat: no-repeat;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s;
+}
+
+.tile svg { width: 30px; height: 30px; flex: none; }
+.wide { grid-column: 1 / -1; font-size: clamp(20px, 6vw, 30px); }
+.tall { grid-row: span 2; font-size: clamp(16px, 4.6vw, 24px); }
+
+.night {
+  color: #fff;
+  background-color: #210a66;
+  background-image:
+    radial-gradient(circle at 82% 22%, #fff 0 1.4px, transparent 2px),
+    radial-gradient(circle at 64% 34%, #fff 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 92% 56%, #fff 0 1.1px, transparent 1.7px),
+    radial-gradient(circle at 48% 18%, #fff 0 1px, transparent 1.6px),
+    radial-gradient(circle at 74% 14%, #ffffffcc 0 0.8px, transparent 1.4px),
+    radial-gradient(circle at 60% 40%, #4b16b0, #210a66 80%);
+}
+
+.tile:active { transform: scale(0.97); }
+.tile:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (hover: hover) { .tile:hover { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .tile { transition: none; } }
+
+footer {
+  margin-top: 12px;
+  text-align: center;
+  font: 400 13px system-ui, sans-serif;
+  color: #d6cff5;
+}
+
+/* Small iPhones: tighter spacing so everything still fits */
+@media (max-height: 600px) {
+  h1 { margin: 0 4px 10px; }
+  #tiles { gap: 10px; }
+  .tile { padding: 12px; }
+  .tile svg { width: 24px; height: 24px; }
+  footer { margin-top: 8px; }
+}
