@@ -1,3 +1,11 @@
+/* The lettering, stored with the page (free to use, see fonts/OFL.txt) */
+@font-face {
+  font-family: "Unbounded";
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/unbounded.woff2) format("woff2");
+}
+
 * { box-sizing: border-box; }
 
 html { background: #07080c; }
