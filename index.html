@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>QU Links</title>
   <meta name="apple-mobile-web-app-title" content="QU Links">
-  <meta name="theme-color" content="#0b0820">
+  <meta name="theme-color" content="#07080c">
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="icon" type="image/png" href="icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,23 +14,14 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Decoration for wide screens only: a constellation and a planet -->
-  <svg class="sky constellation" viewBox="0 0 220 160" aria-hidden="true">
-    <path d="M10 120 55 70l48 26 42-62 62 20M103 96l34 46" fill="none" stroke="#8f86d8" stroke-opacity=".6"/>
-    <g fill="#fff"><circle cx="10" cy="120" r="2.500"/><circle cx="55" cy="70" r="3.500"/><circle cx="103" cy="96" r="2.500"/><circle cx="145" cy="34" r="4"/><circle cx="207" cy="54" r="2.500"/><circle cx="137" cy="142" r="2"/></g>
-  </svg>
-  <svg class="sky planet" viewBox="0 0 300 220" aria-hidden="true">
-    <defs><linearGradient id="planet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#74daf0"/><stop offset=".45" stop-color="#7980ee"/><stop offset="1" stop-color="#210a66"/></linearGradient></defs>
-    <g transform="rotate(-18 150 110)" fill="none" stroke="#b9a8ff" stroke-width="3">
-      <ellipse cx="150" cy="110" rx="135" ry="30" stroke-opacity=".45"/>
-      <circle cx="150" cy="110" r="76" fill="url(#planet)" stroke="none"/>
-      <path d="M15 110a135 30 0 0 0 270 0"/>
-    </g>
-  </svg>
+  <!-- Decoration: the planet (PC only) and two shooting stars -->
+  <div class="planet"></div>
+  <img class="star blue" src="images/star-blue.webp" alt="">
+  <img class="star fire" src="images/star-fire.webp" alt="">
 
   <header>
-    <h1>QU links</h1>
-    <p><span id="greeting"></span><span id="date"></span></p>
+    <h1>Qatar University links</h1>
+    <p id="date"></p>
   </header>
   <main id="tiles"></main>
   <footer>Unofficial student page</footer>
