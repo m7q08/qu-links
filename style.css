@@ -190,9 +190,10 @@ footer {
 .student-services { background: url(images/student-services.png) center / 84% no-repeat, linear-gradient(180deg, #fff, #f3f1fb); }
 .qu-white { background: linear-gradient(180deg, #6a35d6, #3d129c); box-shadow: inset 0 1px 0 #ffffff59, 0 3px 8px #140b3359; }
 
-/* One white picture of the building, coloured red or white */
-.qu-red::after, .qu-white::after {
+/* One white picture of the building, coloured red, white or brown */
+.qu-red::after, .qu-white::after, .qu-portal::before, .qu-portal::after {
   content: "";
+  grid-area: 1 / 1;
   width: 81%;
   aspect-ratio: 175 / 114;
   background: #8a1538;
@@ -200,6 +201,10 @@ footer {
   mask: url(images/qu-building.png) center / contain no-repeat;
 }
 .qu-white::after { background: #fff; }
+
+/* Campus Portal: brown building with a light sand floor on the right */
+.qu-portal::before { background: #5f4023; clip-path: polygon(0 0, 100% 0, 100% 77%, 57% 69%, 50% 80%, 60% 100%, 0 100%); }
+.qu-portal::after { background: #c9b8a6; clip-path: polygon(57% 69%, 100% 77%, 100% 100%, 60% 100%, 50% 80%); }
 
 /* ---------- Different screen sizes ---------- */
 

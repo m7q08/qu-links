@@ -11,7 +11,7 @@ const ICONS = {
 };
 
 // Logos are styled in style.css, under "The small logo squares".
-const LOGOS = ["blackboard", "qu-white", "student-services", "qu-red"];
+const LOGOS = ["blackboard", "qu-white", "student-services", "qu-red", "qu-portal"];
 
 const grid = document.getElementById("tiles");
 
